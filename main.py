@@ -16,10 +16,19 @@ ENTRY = (
 )
 
 
+def validate_entry(text: str) -> None:
+    """1-280 characters, names the key scent notes."""
+    assert 1 <= len(text) <= 280, "entry must be 1-280 characters"
+    for note in ("orange", "bergamot", "Turkish rose", "jasmine", "patchouli", "vanilla"):
+        assert note in text, f"missing scent note: {note}"
+
+
 def main() -> None:
+    validate_entry(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
+    print(f"({len(ENTRY)} chars)")
 
 
 if __name__ == "__main__":
